@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAUL - UL</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+```
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 15px;
+  background: #f0f0f0;
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ── */
+.header {
+  background: #1a4fa0;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  height: 52px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo PF avec diagonale blanc/orange */
+.logo-box {
+  width: 44px;
+  height: 36px;
+  border-radius: 3px;
+  margin-right: 12px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background: #0a1bdb;
+}
+.logo-tri-orange {
+  position: absolute;
+  top: 0; left: 0;
+  width: 44px; height: 18pxpx;
+  border-style: solid;
+  border-color: #e05a1a transparent transparent transparent;
+}
+.logo-letters {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0px;
+}
+.logo-p {
+  font-size: 25px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+
+
+.header-title {
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ── MENU ── */
+.menu-bar {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  padding: 0 16px;
+}
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* ── CONTENT ── */
+.content { flex: 1; padding-bottom: 10px; }
+
+/* ERROR */
+.error-box {
+  background: #fde8e8;
+  border-left: 4px solid #c0392b;
+  margin: 12px 10px 0;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  color: #7b1a1a;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── SECTION TITLE ── */
+.section-title {
+  font-size: 24px;
+  font-weight: 400;
+  color: #e05a1a;
+  padding: 20px 16px 8px;
+  border-bottom: 2px solid #e05a1a;
+  margin-bottom: 2px;
+  background: #f0f0f0;
+}
+
+/* ── DATE CARD ── */
+.card {
+  background: #fff;
+  margin: 10px 10px 0;
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+  position: relative;
+  overflow: hidden;
+}
+.card-blue { border-left: 4px solid #1a4fa0; }
+.card-orange { border-left: 4px solid #e05a1a; }
+
+/* Corner ribbon */
+.ribbon {
+  position: absolute;
+  top: 0; right: 0;
+  width: 58px; height: 58px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ribbon::before {
+  content: attr(data-label);
+  position: absolute;
+  top: 12px; right: -16px;
+  width: 66px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.8px;
+  transform: rotate(45deg);
+  padding: 3px 0;
+}
+.ribbon-blue::before { background: #1a4fa0; }
+.ribbon-orange::before { background: #e05a1a; }
+
+.card-body { padding: 14px 14px 4px; }
+
+.card-heading {
+  font-size: 15px;
+  color: #444;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.date-row {
+  border-top: 1px solid #ececec;
+  padding: 10px 0;
+}
+.date-label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 5px;
+}
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.d-start {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #222;
+}
+.d-sep { font-size: 13px; color: #777; }
+.d-end {
+  background: #e53e2f;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* ── ACCOUNT CARDS ── */
+.account-card {
+  background: #fff;
+  margin: 10px 10px 0;
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+  padding: 16px;
+}
+.ac-title {
+  font-size: 17px;
+  color: #1a4fa0;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.ac-desc {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+.btn-creer {
+  display: block;
+  margin-left: auto;
+  background: #fff;
+  border: 1px solid #bbb;
+  color: #333;
+  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.btn-creer:hover { background: #f5f5f5; }
+
+/* ── LOGIN FORM ── */
+.form-section {
+  background: #fff;
+  margin: 10px 10px 0;
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+  padding: 18px 16px 20px;
+}
+.form-field { margin-bottom: 14px; }
+.form-field label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 6px;
+}
+.field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.form-input {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  padding: 11px 13px;
+  font-size: 15px;
+  color: #999;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+.form-input.with-icon { padding-right: 46px; }
+.form-input:focus { border-color: #1a4fa0; color: #333; }
+
+.eye-btn {
+  position: absolute;
+  right: 0;
+  top: 0; bottom: 0;
+  width: 44px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 14px;
+  color: #1a4fa0;
+  text-decoration: none;
+  margin: 4px 0 18px;
+}
+.forgot-link:hover { text-decoration: underline; }
+
+.btn-connexion {
+  width: 100%;
+  background: #1a4fa0;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: 0.5px;
+  transition: background 0.2s;
+}
+.btn-connexion:hover { background: #163e87; }
+
+/* ── AIDE ── */
+.aide-card {
+  background: #fff;
+  margin: 10px 10px 0;
+  border-radius: 3px;
+  border: 1px solid #e0e0e0;
+  padding: 16px;
+}
+.aide-card p {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.btn-guide {
+  display: block;
+  margin-left: auto;
+  background: #fff;
+  border: 1px solid #bbb;
+  color: #333;
+  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.btn-guide:hover { background: #f5f5f5; }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: #e0e0e0;
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 13px;
+  color: #555;
+  margin-top: 20px;
+}
+.site-footer a { color: #1a4fa0; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* scroll top btn */
+.scroll-top {
+  position: fixed;
+  bottom: 18px;
+  right: 12px;
+  background: #555;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  width: 42px; height: 42px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+.scroll-top:hover { opacity: 1; }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+    <div class="logo-box">
+      <div class="logo-tri-orange"></div>
+      <div class="logo-letters">
+        <span class="logo-p">P</span>
+      </div>
+    </div>
+    <span class="header-title">PAUL - UL</span>
+  </header>
+
+  <!-- MENU -->
+
+  <div class="menu-bar">
+    <div class="menu-toggle">
+      <span>Menu</span>
+      <span>▾</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+```
+
+<!-- DATES IMPORTANTES -->
+<h2 class="section-title">Dates importantes</h2>
+
+<div class="card card-blue">
+  <div class="ribbon ribbon-blue" data-label="DAAS"></div>
+  <div class="card-body">
+    <div class="card-heading">Inscriptions en ligne</div>
+    <div class="date-row">
+      <div class="date-label">Grade Licence</div>
+      <div class="date-range">
+        <span class="d-start">15/09/2025 00:00</span>
+        <span class="d-sep">-</span>
+        <span class="d-end">03/12/2025 00:00</span>
+      </div>
+    </div>
+    <div class="date-row">
+      <div class="date-label">Grade Master</div>
+      <div class="date-range">
+        <span class="d-start">15/09/2025 00:00</span>
+        <span class="d-sep">-</span>
+        <span class="d-end">03/12/2025 00:00</span>
+      </div>
+    </div>
+    <div class="date-row">
+      <div class="date-label">Grade Doctorat</div>
+      <div class="date-range">
+        <span class="d-start">15/09/2025 00:00</span>
+        <span class="d-sep">-</span>
+        <span class="d-end">03/12/2025 00:00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card card-orange">
+  <div class="ribbon ribbon-orange" data-label="COUL"></div>
+  <div class="card-body">
+    <div class="card-heading">Oeuvres universitaires</div>
+    <div class="date-row">
+      <div class="date-label">Analyses médicales</div>
+      <div class="date-range">
+        <span class="d-start">06/10/2025 00:00</span>
+        <span class="d-sep">-</span>
+        <span class="d-end">15/02/2026 00:00</span>
+      </div>
+    </div>
+    <div class="date-row">
+      <div class="date-label">Demandes de logement</div>
+      <div class="date-range">
+        <span class="d-start">30/09/2025 00:00</span>
+        <span class="d-sep">-</span>
+        <span class="d-end">01/10/2025 00:00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JE N'AI PAS DE COMPTE -->
+<h2 class="section-title">Je n'ai pas de compte</h2>
+
+<div class="account-card">
+  <div class="ac-title">Nouveau bachelier ?</div>
+  <p class="ac-desc">Je suis titulaire d'un BAC obtenu au Togo en 2025. Je suis à ma toute première inscription.</p>
+  <button class="btn-creer">Créer un compte</button>
+</div>
+
+<div class="account-card">
+  <div class="ac-title">Ancien bachelier ?</div>
+  <p class="ac-desc">Je suis titulaire d'un BAC obtenu au Togo avant 2025. Je suis à ma toute première inscription.</p>
+  <button class="btn-creer">Créer un compte</button>
+</div>
+
+<div class="account-card">
+  <div class="ac-title">Étudiant ?</div>
+  <p class="ac-desc">Je suis étudiant. Je dispose d'un numéro matricule mais je n'ai pas de compte.</p>
+  <button class="btn-creer">Créer un compte</button>
+</div>
+
+<div class="account-card">
+  <div class="ac-title">BAC étranger ?</div>
+  <p class="ac-desc">Je suis titulaire d'un BAC obtenu hors du Togo. Je suis à ma toute première inscription.</p>
+  <button class="btn-creer">Créer un compte</button>
+</div>
+
+<!-- J'AI UN COMPTE -->
+<h2 class="section-title">J'ai un compte</h2>
+
+<div class="form-section">
+  <div class="form-field">
+    <label for="identifiant">Identifiant</label>
+    <div class="field-wrap">
+      <input id="identifiant" type="text" class="form-input" placeholder="Identifiant" />
+    </div>
+  </div>
+
+  <div class="form-field">
+    <label for="password">Mot de passe</label>
+    <div class="field-wrap">
+      <input id="password" type="password" class="form-input with-icon" placeholder="Mot de passe" />
+      <button class="eye-btn" onclick="togglePwd()" type="button" aria-label="Voir le mot de passe">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+          <line x1="1" y1="1" x2="23" y2="23"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <a href="#" class="forgot-link">Mot de passe oublié?</a>
+  <a href="admin.html" >
+  <button class="btn-connexion" type="button">Connexion</button>
+  </a>
+</div>
+
+<!-- BESOIN D'AIDE -->
+<h2 class="section-title">Besoin d'aide ?</h2>
+
+<div class="aide-card">
+  <p>Veuillez cliquer sur le bouton ci-dessous pour télécharger le guide utilisateur.</p>
+  <button class="btn-guide">Télécharger le guide</button>
+</div>
+```
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer class="site-footer">
+    © 2026 PAUL. Tous droits réservés.<br/>
+    <a href="#">Mentions légales</a> | <a href="#">Contact</a>
+  </footer>
+
+  <!-- Scroll to top -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Haut de page">↑</button>
+
+  <script>
+    function togglePwd() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+</body>
+</html>
